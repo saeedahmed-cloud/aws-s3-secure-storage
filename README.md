@@ -2,8 +2,6 @@
 
 A private, versioned, encrypted Amazon S3 bucket for a small web-design company, with a least-privilege IAM user for day-to-day work, a lifecycle rule that moves archived files to cheaper storage, and eight access tests that prove the guardrails hold.
 
-**Project:** Secure, organized storage solution for a small web-design company on S3.
-
 ## Scenario
 
 The build answers six needs, in this order.
