@@ -147,7 +147,7 @@ Eight tests were run against the live bucket. Tests 1 to 4 use the restricted IA
 
 | # | Test | Expected | Result | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | Upload a file as `S3-Storage-Client` to `company-storage/documents/reports/` | Upload succeeds | **Passed**: upload succeeded, 1 file, status Succeeded | ![Test 1](docs/screenshots/07-test1-upload.png) |
+| 1 | Upload a file as `S3-Storage-Client` to `company-storage/documents/reports/` | Upload succeeds | **Passed**: upload succeeded, 1 file, status Succeeded (the screenshot proves the upload only; the 102 B size shown is from that moment, and `test-upload.txt` is 141 B in the bucket now) | ![Test 1](docs/screenshots/07-test1-upload.png) |
 | 2 | Open and download `report-q1.txt` as `S3-Storage-Client` | Content is intact | **Passed**: object opened with its full text (the current version, which includes the line added in test 6) | ![Test 2](docs/screenshots/08-test2-download.png) |
 | 3 | Browse the prefixes `company-storage/documents/reports/` as `S3-Storage-Client` | Listing works, no error | **Passed**: both objects listed, no permission error | ![Test 3](docs/screenshots/09-test3-list.png) |
 | 4 | Delete an object as `S3-Storage-Client` | Access denied, object stays | **Passed**: "Failed to delete objects", error `Access denied`, 0 deleted | ![Test 4](docs/screenshots/10-test4-delete-denied.png) |
