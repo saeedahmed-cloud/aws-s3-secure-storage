@@ -143,18 +143,18 @@ What Standard-IA costs and limits, from the AWS S3 pricing page:
 
 ## Testing
 
-Eight tests were run against the live bucket. Tests 1 to 5 and 7 use the restricted IAM user; tests 6 and 8 need the administrator account, as noted.
+Eight tests were run against the live bucket. Tests 1 to 4 use the restricted IAM user; tests 5 and 7 are anonymous requests with no credentials; tests 6 and 8 use the administrator account.
 
 | # | Test | Expected | Result | Evidence |
 | --- | --- | --- | --- | --- |
 | 1 | Upload a file as `S3-Storage-Client` to `company-storage/documents/reports/` | Upload succeeds | **Passed**: upload succeeded, 1 file, status Succeeded | ![Test 1](docs/screenshots/07-test1-upload.png) |
-| 2 | Open and download `report-q1.txt` as `S3-Storage-Client` | Content is intact | **Passed**: object opened with its full text | ![Test 2](docs/screenshots/08-test2-download.png) |
+| 2 | Open and download `report-q1.txt` as `S3-Storage-Client` | Content is intact | **Passed**: object opened with its full text (the current version, which includes the line added in test 6) | ![Test 2](docs/screenshots/08-test2-download.png) |
 | 3 | Browse the prefixes `company-storage/documents/reports/` as `S3-Storage-Client` | Listing works, no error | **Passed**: both objects listed, no permission error | ![Test 3](docs/screenshots/09-test3-list.png) |
 | 4 | Delete an object as `S3-Storage-Client` | Access denied, object stays | **Passed**: "Failed to delete objects", error `Access denied`, 0 deleted | ![Test 4](docs/screenshots/10-test4-delete-denied.png) |
 | 5 | Open the object URL with no credentials | Access denied | **Passed**: XML `AccessDenied` | ![Test 5](docs/screenshots/11-test5-public-url.png) |
 | 6 | Upload a second version of `report-q1.txt` and view versions (administrator) | Two versions, one current | **Passed**: two Version IDs, newest marked current | ![Test 6](docs/screenshots/12-test6-versioning.png) |
-| 7 | Request the object over plain HTTP | 403 Forbidden | **Passed**: `HTTP/1.1 403 Forbidden`, `Server: AmazonS3`, body `AccessDenied` | ![Test 7](docs/screenshots/13-test7-http-denied.png) |
-| 8 | Check encryption of an object (administrator) | SSE-S3 | **Passed**: object properties show SSE-S3, bucket default encryption SSE-S3 | ![Test 8](docs/screenshots/14-test8-encryption.png) |
+| 7 | Request the object over plain HTTP | 403 Forbidden | **Passed**: `HTTP/1.1 403 Forbidden`, `Server: AmazonS3` (curl output quoted below); the screenshot shows the `AccessDenied` response body | ![Test 7](docs/screenshots/13-test7-http-denied.png) |
+| 8 | Check encryption of an object (administrator) | SSE-S3 | **Passed**: object properties show SSE-S3 | ![Test 8](docs/screenshots/14-test8-encryption.png) |
 
 ### The plain HTTP test, stated precisely
 
@@ -175,11 +175,11 @@ The same request over HTTPS also returns 403, because the bucket is private and 
 | | |
 | --- | --- |
 | Bucket and prefixes ![Bucket overview](docs/screenshots/01-bucket-overview.png) | Versioning enabled ![Versioning](docs/screenshots/02-bucket-versioning.png) |
-| Block Public Access and Object Ownership ![Public access](docs/screenshots/03-bucket-public-access.png) | Bucket policy `DenyInsecureTransport` ![Bucket policy](docs/screenshots/04-bucket-policy.png) |
-| IAM user and attached policy ![IAM user](docs/screenshots/05-iam-user-policy.png) | Lifecycle rule `archive-old-files` ![Lifecycle](docs/screenshots/06-lifecycle-rule.png) |
+| Block Public Access ![Public access](docs/screenshots/03-bucket-public-access.png) | Bucket policy editor, statement `DenyInsecureTransport` ![Bucket policy](docs/screenshots/04-bucket-policy.png) |
+| IAM user and attached policy ![IAM user](docs/screenshots/05-iam-user-policy.png) | Lifecycle rule `archive-old-files`, scope and prefix ![Lifecycle](docs/screenshots/06-lifecycle-rule.png) |
 
 ## Notes on publishing this project
 
 - No account identifier, credential or personal detail appears in this repository. Account identifiers and the signed-in identity are blurred in every screenshot.
 - All objects are sample data created for the demo.
-- The bucket, its policies and the IAM user are exactly as described here; the test files used during testing were removed afterwards.
+- The bucket, its policies and the IAM user are exactly as described here; apart from `test-upload.txt`, which is kept as sample data, no test files remain.
